@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Laboratorio de Calculadora – Validación interactiva con bucle</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 20px; background-color: #f5f5f5; }
+    section { margin-bottom: 30px; background-color: #fff; padding: 20px; border-radius: 8px; box-shadow: 1px 1px 10px rgba(0,0,0,0.1); }
+    h1, h2 { color: #333; }
+    .resultado {
+      margin-top: 15px;
+      padding: 10px;
+      background-color: #e8f5e9;
+      border: 1px solid #c8e6c9;
+      border-radius: 4px;
+    }
+    input, select, button {
+      padding: 8px 14px;
+      margin: 5px;
+      font-size: 16px;
+      border-radius: 4px;
+      border: 1px solid #ccc;
+    }
+    button {
+      background-color: #4CAF50;
+      color: white;
+      cursor: pointer;
+    }
+    button:hover { background-color: #45a049; }
+  </style>
+</head>
+<body>
+
+  <section>
+    <h1>Calculadora interactiva</h1>
+    <h2>Laboratorio 3 – Introducción de JavaScript</h2>
+    <h2>Diana Lorena Gil Vargas</h2>
+    <p>
+      En este laboratorio se ejecutan operaciones aritméticas y las valida mediante ciclos interactivos en JavaScript.
+    </p>
+  </section>
+
+  <!-- Sección 1: Solicitud de números por prompt y resultado en interfaz -->
+  <section>
+    <h2>1. Operaciones básicas (con solicitud directa)</h2>
+    <p>
+      Al hacer clic en un botón, se solicitarán los dos números mediante ventanas emergentes.
+      Se realizará la operación correspondiente y se mostrará el proceso y el resultado en la página.
+    </p>
+
+    <button onclick="operacionPrompt('suma')">Suma</button>
+    <button onclick="operacionPrompt('resta')">Resta</button>
+    <button onclick="operacionPrompt('multiplicacion')">Multiplicación</button>
+    <button onclick="operacionPrompt('division')">División</button>
+    <div class="resultado" id="resultadoPrompt"></div>
+  </section>
+
+  <!-- Sección 2: Entrada mediante casillas y operación con resultado en interfaz -->
+  <section>
+    <h2>2. Operaciones - Calculadora</h2>
+    <p>
+      Ingresa los dos números y elige el tipo de operación desde el menú desplegable. Al hacer clic, se mostrará el proceso y el resultado en pantalla.
+    </p>
+
+    <input type="number" id="num1" placeholder="Primer número">
+    <input type="number" id="num2" placeholder="Segundo número">
+    <select id="operacion">
+      <option value="suma">Suma</option>
+      <option value="resta">Resta</option>
+      <option value="multiplicacion">Multiplicación</option>
+      <option value="division">División</option>
+    </select>
+    <button onclick="operacionDesdeCasillas()">Calcular operación</button>
+    <div class="resultado" id="resultadoCasillas"></div>
+  </section>
+
+  <!-- Sección 3: Prueba interactiva con bucle -->
+  <section>
+    <h2>3. Prueba iterativa con opción salir</h2>
+    <p>
+      Este bloque activa un bucle que solicita operaciones y números indefinidamente hasta que el usuario escriba "salir". Los resultados se muestran con alertas y se finaliza con un mensaje.
+    </p>
+    <button onclick="probarCalculadora()">Iniciar prueba en bucle</button>
+    <div class="resultado" id="mensajeDespedida"></div>
+  </section>
+
+  <!-- Scripts funcionales -->
+  <script>
+    // Sección 2 – prompt + visualización
+    function operacionPrompt(tipo) {
+      let a = parseFloat(prompt("Ingresa el primer número:"));
+      let b = parseFloat(prompt("Ingresa el segundo número:"));
+
+      if (isNaN(a) || isNaN(b)) {
+        alert("❌ Números inválidos.");
+        return;
+      }
+
+      let r = null;
+      let proceso = "";
+
+      if (tipo === "suma") {
+        r = a + b;
+        proceso = `${a} + ${b} = ${r}`;
+      } else if (tipo === "resta") {
+        r = a - b;
+        proceso = `${a} - ${b} = ${r}`;
+      } else if (tipo === "multiplicacion") {
+        r = a * b;
+        proceso = `${a} × ${b} = ${r}`;
+      } else if (tipo === "division") {
+        if (b === 0) {
+          alert("⚠️ No se puede dividir por cero.");
+          return;
+        }
+        r = a / b;
+        proceso = `${a} ÷ ${b} = ${r}`;
+      }
+
+      alert(" Resultado:\n" + proceso);
+      document.getElementById("resultadoPrompt").innerHTML =
+        `<strong>Resultado:</strong><br>${proceso}`;
+    }
+
+    // Sección 3 – uso de casillas
+    function operacionDesdeCasillas() {
+      let a = parseFloat(document.getElementById("num1").value);
+      let b = parseFloat(document.getElementById("num2").value);
+      let op = document.getElementById("operacion").value;
+
+      if (isNaN(a) || isNaN(b)) {
+        alert("❌ Por favor ingresa números válidos.");
+        return;
+      }
+
+      let r = null;
+      let proceso = "";
+
+      if (op === "suma") {
+        r = a + b;
+        proceso = `${a} + ${b} = ${r}`;
+      } else if (op === "resta") {
+        r = a - b;
+        proceso = `${a} - ${b} = ${r}`;
+      } else if (op === "multiplicacion") {
+        r = a * b;
+        proceso = `${a} × ${b} = ${r}`;
+      } else if (op === "division") {
+        if (b === 0) {
+          alert("⚠️ No se puede dividir por cero.");
+          return;
+        }
+        r = a / b;
+        proceso = `${a} ÷ ${b} = ${r}`;
+      }
+
+      alert(" Resultado:\n" + proceso);
+      document.getElementById("resultadoCasillas").innerHTML =
+        `<strong>Proceso realizado:</strong><br>${proceso}`;
+    }
+
+    // Sección 4 – bucle hasta "salir"
+    function probarCalculadora() {
+      while (true) {
+        let op = prompt("Ingresa operación (suma, resta, multiplicacion, division) o 'salir':");
+        if (!op || op.toLowerCase() === "salir") {
+          alert("Gracias por usar la calculadora. ¡Hasta pronto!");
+          document.getElementById("mensajeDespedida").innerHTML =
+            "<strong>🟢 Prueba finalizada:</strong><br>La calculadora cerró correctamente.";
+          break;
+        }
+
+        let a = parseFloat(prompt("Primer número:"));
+        let b = parseFloat(prompt("Segundo número:"));
+        if (isNaN(a) || isNaN(b)) {
+          alert("❌ Números inválidos.");
+          continue;
+        }
+
+        let r = null;
+        let proceso = "";
+
+        switch (op.toLowerCase()) {
+          case "suma":
+            r = a + b;
+            proceso = `${a} + ${b} = ${r}`;
+            break;
+          case "resta":
+            r = a - b;
+            proceso = `${a} - ${b} = ${r}`;
+            break;
+          case "multiplicacion":
+            r = a * b;
+            proceso = `${a} × ${b} = ${r}`;
+            break;
+          case "division":
+            if (b === 0) {
+              alert("⚠️ División por cero no permitida.");
+              continue;
+            }
+            r = a
+            r = a / b;
+            proceso = `${a} ÷ ${b} = ${r}`;
+            break;
+          default:
+            alert("⚠️ Operación no reconocida. Intenta de nuevo.");
+            continue;
+        }
+
+        alert("✅ Resultado:\n" + proceso);
+      }
+    }
+  </script>
+</body>
+</html>
